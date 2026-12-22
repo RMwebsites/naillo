@@ -1,5 +1,5 @@
 // Regras de marcação partilhadas pelo site e pelo servidor (worker). Sem dependências.
-export const CFG = { open: 9 * 60, close: 18 * 60, dur: 120, gap: 30, days: 60, noticeH: 24, tz: 'Europe/Lisbon' };
+export const CFG = { open: 9 * 60, close: 18 * 60, lunch: [13 * 60, 14 * 60], dur: 120, gap: 30, days: 60, noticeH: 24, tz: 'Europe/Lisbon' };
 
 const sized = (a, b, c) => ({ s: a, m: b, l: c });
 export const SERVICES = [
@@ -73,12 +73,14 @@ export function workDays(now, c = CFG, extra = new Set()) {
   }
   return o;
 }
+// Almoço (c.lunch): nenhuma marcação o pode tocar, mas pode acabar às 13:00 e começar às 14:00, sem intervalo extra.
 /** Horas livres de um dia. busy = [[inicioMs, fimMs], ...]; garante c.gap minutos antes e depois de qualquer evento. */
 export function freeSlots(date, busy, now, c = CFG) {
-  const M = 6e4, end = lisbonMs(date, c.close), q = 15 * M, o = []; let t = lisbonMs(date, c.open);
+  const M = 6e4, end = lisbonMs(date, c.close), q = 15 * M, [l0, l1] = c.lunch.map(x => lisbonMs(date, x)), o = []; let t = lisbonMs(date, c.open);
   while (t + c.dur * M <= end) {
     const hit = busy.filter(([s, e]) => s < t + (c.dur + c.gap) * M && e > t - c.gap * M);
     if (hit.length) { t = Math.max(t + q, Math.ceil((Math.max(...hit.map(b => b[1])) + c.gap * M) / q) * q); continue; }
+    if (t < l1 && t + c.dur * M > l0) { t = l1; continue; }
     if (t >= now + c.noticeH * 36e5) o.push(t);
     t += (c.dur + c.gap) * M;
   }

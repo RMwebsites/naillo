@@ -1,4 +1,4 @@
-import { SERVICES, ART, TRAVEL, SIZES, cleanSel, quote, euro, lines, availability, lisbonMs, lisbonTime, lisbonDate, cleanIg } from './core.js?v=3';
+import { SERVICES, ART, TRAVEL, SIZES, cleanSel, quote, euro, lines, availability, lisbonMs, lisbonTime, lisbonDate, cleanIg } from './core.js?v=4';
 
 // O servidor só aceita marcações de naillo.pages.dev: as cópias (GitHub, site de teste) mandam para lá.
 if (/\.github\.io$|\.naillo\.pages\.dev$/.test(location.hostname)) location.replace('https://naillo.pages.dev/' + (/\/en\//.test(location.pathname) ? 'en/' : '') + location.hash);
