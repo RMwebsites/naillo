@@ -1,4 +1,4 @@
-import { SERVICES, ART, TRAVEL, SIZES, cleanSel, quote, euro, lines, availability, lisbonMs, lisbonTime, lisbonDate, cleanIg } from './core.js?v=2';
+import { SERVICES, ART, TRAVEL, SIZES, cleanSel, quote, euro, lines, availability, lisbonMs, lisbonTime, lisbonDate, cleanIg } from './core.js?v=3';
 
 // Endereço do servidor de marcações. Vazio = modo de demonstração (nada é gravado).
 const API = '';
@@ -13,7 +13,7 @@ const dfmt = (d, o) => new Intl.DateTimeFormat(loc, { timeZone: 'UTC', ...o }).f
 
 for (const s of SERVICES) $('#fs-service').append(row('service', s.id, s[L], typeof s.price === 'object' ? `${s.price.s}€ – ${s.price.l}€` : s.price + '€'));
 for (const k in ART) $('#fs-art').append(row('art', k, ART[k][L], ART[k].price ? (ART[k].from ? '' : '+') + ART[k].price + '€' + (ART[k].from ? T.orMore : '') : '', k === 'none'));
-for (const k in TRAVEL) $('#travel').append(row('travel', k, TRAVEL[k][L], '+' + TRAVEL[k].price + '€'));
+for (const k in TRAVEL) $('#travel').append(row('travel', k, TRAVEL[k][L].replace(/^./, c => c.toUpperCase()), TRAVEL[k].price ? '+' + TRAVEL[k].price + '€' : T.free));
 
 const val = n => f.elements[n]?.value;
 const sel = () => cleanSel({ service: val('service'), size: val('size'), art: val('art'), hard: f.elements.hard.checked, removal: f.elements.removal.checked, place: val('place'), travel: val('travel') });
@@ -74,7 +74,7 @@ function drawDays() {
   if (!open.length) box.append(el('p', { style: 'grid-column:1/-1' }, T.none));
   for (const d of open.slice(0, shown)) {
     const m = dfmt(d.date, { month: 'long' }); if (m !== mon) box.append(el('p', { class: 'mon' }, mon = m));
-const c = chip('day', d.date, [el('small', {}, dfmt(d.date, { weekday: 'long' }).replace('-feira', '')), el('b', {}, dfmt(d.date, { day: 'numeric' })), ...(d.holiday ? [el('small', {}, T.hol)] : [])]);
+const c = chip('day', d.date, [el('small', {}, dfmt(d.date, { weekday: 'long' }).replace('-feira', '')), el('b', {}, dfmt(d.date, { day: 'numeric' })), ...(d.holiday || d.extra ? [el('small', {}, d.holiday ? T.hol : T.extra)] : [])]);
     if (slot ? lisbonDate(slot) === d.date : picked === d.date) c.firstChild.checked = true;
     box.append(c);
   }

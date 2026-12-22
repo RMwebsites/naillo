@@ -1,5 +1,5 @@
 // Regras de marcação partilhadas pelo site e pelo servidor (worker). Sem dependências.
-export const CFG = { open: 10 * 60, close: 19 * 60, dur: 120, gap: 30, days: 60, noticeH: 24, tz: 'Europe/Lisbon' };
+export const CFG = { open: 9 * 60, close: 18 * 60, dur: 120, gap: 30, days: 60, noticeH: 24, tz: 'Europe/Lisbon' };
 
 const sized = (a, b, c) => ({ s: a, m: b, l: c });
 export const SERVICES = [
@@ -15,7 +15,7 @@ export const SERVICES = [
 ];
 export const SIZES = { s: { pt: 'Curtas', en: 'Short' }, m: { pt: 'Médias', en: 'Medium' }, l: { pt: 'Grandes', en: 'Long' } };
 export const ART = { none: { pt: 'Sem nail art', en: 'No nail art', price: 0 }, simple: { pt: 'Designs simples', en: 'Simple designs', price: 5 }, complex: { pt: 'Designs complexos', en: 'Complex designs', price: 6, from: true } };
-export const TRAVEL = { d5: { pt: '2km – 5km', en: '2km – 5km', price: 1 }, d10: { pt: '5km – 10km', en: '5km – 10km', price: 2 }, d15: { pt: '10km – 15km', en: '10km – 15km', price: 3 }, d20: { pt: '15km – 20km', en: '15km – 20km', price: 4 } };
+export const TRAVEL = { d2: { pt: 'até 2km', en: 'up to 2km', price: 0 }, d5: { pt: '2km – 5km', en: '2km – 5km', price: 1 }, d10: { pt: '5km – 10km', en: '5km – 10km', price: 2 }, d15: { pt: '10km – 15km', en: '10km – 15km', price: 3 }, d20: { pt: '15km – 20km', en: '15km – 20km', price: 4 } };
 
 const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 /** Valida e limpa a escolha; devolve null se for inválida. */
@@ -63,11 +63,13 @@ export function lisbonMs(date, min) {
 }
 // Dias (mês-dia) em que a Rita nunca trabalha: Natal, Ano Novo e vésperas.
 export const CLOSED = ['12-24', '12-25', '12-31', '01-01'];
-export function workDays(now, c = CFG) {
+// extra: datas (AAAA-MM-DD) em que a Rita também trabalha, vindas do calendário "Férias Rita".
+export function workDays(now, c = CFG, extra = new Set()) {
   const o = [], t = lisbonDate(now);
   for (let i = 0; i <= c.days; i++) {
     const d = addDays(t, i), w = new Date(d + 'T12:00:00Z').getUTCDay(), h = holidays(+d.slice(0, 4))[d] || null;
-    if ((w === 0 || w === 6 || h) && !CLOSED.includes(d.slice(5))) o.push({ date: d, holiday: h });
+    const normal = w === 0 || w === 6 || h;
+    if ((normal || extra.has(d)) && !CLOSED.includes(d.slice(5))) o.push({ date: d, holiday: h, ...(!normal && { extra: true }) });
   }
   return o;
 }
@@ -82,5 +84,5 @@ export function freeSlots(date, busy, now, c = CFG) {
   }
   return o;
 }
-export const availability = (busy, now, c = CFG) => workDays(now, c).map(d => ({ ...d, slots: freeSlots(d.date, busy, now, c) }));
+export const availability = (busy, now, c = CFG, extra) => workDays(now, c, extra).map(d => ({ ...d, slots: freeSlots(d.date, busy, now, c) }));
 export const cleanIg = s => { const h = String(s || '').trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/^@/, '').replace(/[/?].*$/, '').toLowerCase(); return /^[a-z0-9._]{1,30}$/.test(h) ? h : null; };
