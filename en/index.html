@@ -117,7 +117,7 @@ legend,.f>span{font-weight:700;font-size:19px;padding:0;margin-bottom:10px;displ
 .btn.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.btn.alt:hover{background:var(--pale)}
 
 /* preçário */
-.prices{padding-block:40px 330px;overflow:clip}
+.prices{padding-block:40px 365px;overflow:clip}
 .list{margin-top:34px;display:grid;gap:44px;position:relative;z-index:2}
 .col{position:relative}
 .col::before{content:"";position:absolute;top:0;bottom:0;right:86px;width:3px;background:var(--rule)}
@@ -126,8 +126,9 @@ legend,.f>span{font-weight:700;font-size:19px;padding:0;margin-bottom:10px;displ
 .col dl div{display:flex;padding:5px 0;font-size:18.5px}
 .col dt{flex:1;padding-right:104px}.col dd{position:absolute;right:0;width:70px;margin:0}
 .col p{padding:5px 104px 5px 0}
-.prices .c3{width:max(74%,430px);right:-24%;bottom:-84px}
-.prices .bunny{width:min(56vw,330px);right:5%;bottom:84px;z-index:4}
+.bank{position:absolute;inset:0;pointer-events:none;-webkit-mask:linear-gradient(#000 calc(100% - 95px),transparent calc(100% - 6px));mask:linear-gradient(#000 calc(100% - 95px),transparent calc(100% - 6px))}
+.prices .c3{width:max(74%,430px);right:-24%;bottom:-44px}
+.prices .bunny{width:min(56vw,330px);right:5%;bottom:112px;z-index:4}
 .prices .birds{width:min(46vw,300px);left:4%;bottom:190px}
 .prices .b4{width:64px;right:3%;top:52px}.prices .st{width:78px;left:44%;top:46%;opacity:.55}
 
@@ -183,7 +184,7 @@ footer p{max-width:46ch;font-size:15px;color:#ffd5e4}
  .p3{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}.p3 .full{grid-column:1/-1}
  .p3 .f+.f{margin-top:0!important}.p3 .full{margin-top:28px!important}
  .list{grid-template-columns:1fr 1fr;gap:80px}
- .prices{padding-bottom:230px}.prices .c3{width:54%;right:-8%;bottom:-170px}.prices .bunny{right:10%;bottom:64px}.prices .birds{left:16%;bottom:110px}
+ .prices{padding-bottom:385px}.prices .c3{width:54%;right:-8%;bottom:-120px}.prices .bunny{right:10%;bottom:112px}.prices .birds{left:16%;bottom:110px}
  .sz{grid-template-columns:repeat(3,1fr);gap:30px;align-items:start}
  .sz figure,.sz figure:nth-child(2){flex-direction:column;align-items:flex-start;gap:14px}.sz figure:nth-child(2){margin-top:64px}.sz figure:nth-child(3){margin-top:24px}
  .sz img{width:100%}
@@ -325,7 +326,7 @@ footer p{max-width:46ch;font-size:15px;color:#ffd5e4}
  <div class="wrap"><h2 class="rv"><span class="sr">Prices</span><span aria-hidden="true"><span class="w"><span class="l" style="--i:0;--y:-0.05em;--a:-4deg">P</span><span class="l" style="--i:1;--y:0.07em;--a:3deg">r</span><span class="l" style="--i:2;--y:-0.03em;--a:-2deg">i</span><span class="l" style="--i:3;--y:0.05em;--a:4deg">c</span><span class="l" style="--i:4;--y:-0.07em;--a:-3deg">e</span><span class="l" style="--i:5;--y:0.03em;--a:2deg">s</span></span></span></h2><div class="list">
   <svg class="art st" viewBox="0 0 100 100" aria-hidden="true"><path fill="#ffd9d9" filter="url(#gl)" stroke="#ffd9d9" stroke-width="6" stroke-linejoin="round" d="M50 6 62 38 96 40 69 61 79 94 50 75 21 94 31 61 4 40 38 38Z"/></svg>
   <div class="col rv"><h3>Gel extensions</h3><dl><div><dt>Short</dt><dd>19€</dd></div><div><dt>Medium</dt><dd>20€</dd></div><div><dt>Long</dt><dd>22€</dd></div></dl><h3>Gel-X (gel with tips)</h3><dl><div><dt>Short</dt><dd>19€</dd></div><div><dt>Medium</dt><dd>20€</dd></div><div><dt>Long</dt><dd>22€</dd></div></dl><h3>Acrylic extensions</h3><dl><div><dt>Short</dt><dd>24€</dd></div><div><dt>Medium</dt><dd>25€</dd></div><div><dt>Long</dt><dd>27€</dd></div></dl><h3>BIAB + gel polish</h3><dl><div><dt>Short</dt><dd>13€</dd></div><div><dt>Medium</dt><dd>14€</dd></div><div><dt>Long</dt><dd>15€</dd></div></dl><p>Note: +2€ for hard gel.</p></div><div class="col rv" style="align-self:start"><h3>Nail art</h3><dl><div><dt>Simple designs</dt><dd>5€</dd></div><div><dt>Complex designs</dt><dd>6€ or +</dd></div></dl><h3>Other services</h3><dl><div><dt>Gel polish</dt><dd>10€</dd></div><div><dt>Manicure with regular polish</dt><dd>8€</dd></div><div><dt>Pedicure with regular polish</dt><dd>13€</dd></div><div><dt>Pedicure with gel polish</dt><dd>17€</dd></div><div><dt>Gel/acrylic removal</dt><dd>5€</dd></div></dl><h3>Travel to you</h3><dl><div><dt>Up to 2km</dt><dd>Free</dd></div><div><dt>2km – 5km</dt><dd>1€</dd></div><div><dt>5km – 10km</dt><dd>2€</dd></div><div><dt>10km – 15km</dt><dd>3€</dd></div><div><dt>15km – 20km</dt><dd>4€</dd></div></dl></div></div></div>
- <svg class="art cl c3" viewBox="0 0 1000 420" aria-hidden="true"><use href="#cloud"/></svg>
+ <div class="bank" aria-hidden="true"><svg class="art cl c3" viewBox="0 0 1000 420" aria-hidden="true"><use href="#cloud"/></svg></div>
  <svg class="art birds" viewBox="0 0 300 120" aria-hidden="true"><g filter="url(#gl)"><use href="#bird" x="30" y="30" width="96" height="68"/><use href="#bird" x="150" y="6" width="46" height="34"/><use href="#bird" x="188" y="58" width="60" height="42"/><use href="#bird" x="0" y="4" width="32" height="24"/></g></svg>
  <svg class="art bunny" viewBox="0 0 360 360" aria-hidden="true"><use href="#bunny"/></svg>
 </section>
