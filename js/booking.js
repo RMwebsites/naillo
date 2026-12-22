@@ -1,7 +1,9 @@
 import { SERVICES, ART, TRAVEL, SIZES, cleanSel, quote, euro, lines, availability, lisbonMs, lisbonTime, lisbonDate, cleanIg } from './core.js?v=3';
 
-// Endereço do servidor de marcações. Vazio = modo de demonstração (nada é gravado).
-const API = '';
+// O servidor só aceita marcações de naillo.pages.dev: as cópias (GitHub, site de teste) mandam para lá.
+if (/\.github\.io$|\.naillo\.pages\.dev$/.test(location.hostname)) location.replace('https://naillo.pages.dev/' + (/\/en\//.test(location.pathname) ? 'en/' : '') + location.hash);
+// Endereço do servidor de marcações. Vazio = modo de demonstração (nada é gravado), usado na pré-visualização neste PC.
+const API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? '' : 'https://naillo-marcacoes.rafael-figueiredo-rafak.workers.dev';
 const T = JSON.parse(document.getElementById('i18n').textContent), L = document.documentElement.lang.slice(0, 2);
 const $ = s => document.querySelector(s), f = $('#bk'), loc = L === 'en' ? 'en-GB' : 'pt-PT';
 let step = 0, days = null, slot = null, shown = 6, message = '';
